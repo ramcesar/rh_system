@@ -1,0 +1,14 @@
+# Desactivar listado de directorios
+Options -Indexes
+
+# Prevenir acceso a archivos sensibles
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Prevenir acceso a scripts de instalación y emergencia
+<FilesMatch "^(install\.php|reset_pass\.php|drop_database\.php|database\.sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

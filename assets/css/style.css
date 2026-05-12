@@ -1,0 +1,303 @@
+/* ============================================================
+   SISTEMA RH — Estilos principales
+   ============================================================ */
+
+:root {
+    --azul-oscuro:  #1a2a4a;
+    --azul-medio:   #2c4a7c;
+    --azul-claro:   #4a7abd;
+    --sidebar-w:    260px;
+    --header-h:     64px;
+    --bg-body:      #f0f3f8;
+    --text-muted:   #6c757d;
+    --border-color: #dee2e6;
+    --card-shadow:  0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* RESET Y BASE */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-body);
+    color: #212529;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+.sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: linear-gradient(180deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+    z-index: 1000;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-brand {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+}
+
+.sidebar-brand .brand-icon { font-size: 1.75rem; color: #fff; }
+.sidebar-brand .brand-name { font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.2; }
+.sidebar-brand .brand-sub  { font-size: 0.7rem; color: rgba(255,255,255,0.5); }
+
+.sidebar-section {
+    padding: 0.5rem 1rem 0.25rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.75rem;
+}
+
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.75);
+    padding: 0.55rem 1.5rem;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar .nav-link i { font-size: 1rem; width: 18px; text-align: center; }
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+    border-left-color: #4a7abd;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-w);
+    right: 0;
+    height: var(--header-h);
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 1.5rem;
+    z-index: 999;
+    gap: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.topbar .page-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--azul-oscuro);
+    margin: 0;
+}
+
+.topbar .user-info {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.topbar .avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-claro));
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.875rem;
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   ============================================================ */
+.main-content {
+    margin-left: var(--sidebar-w);
+    margin-top: var(--header-h);
+    padding: 1.75rem;
+    min-height: calc(100vh - var(--header-h));
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 12px 12px 0 0 !important;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+}
+
+/* STAT CARDS (Dashboard) */
+.stat-card {
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+.stat-card .stat-number { font-size: 2.5rem; font-weight: 700; line-height: 1; }
+.stat-card .stat-label  { font-size: 0.875rem; opacity: 0.85; margin-top: 0.25rem; }
+.stat-card .stat-icon   { position: absolute; right: 1.25rem; top: 50%; transform: translateY(-50%); font-size: 3.5rem; opacity: 0.2; }
+
+.stat-aspirante { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.stat-activo    { background: linear-gradient(135deg, #10b981, #059669); }
+.stat-baja      { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.stat-total     { background: linear-gradient(135deg, var(--azul-medio), var(--azul-oscuro)); }
+
+/* ============================================================
+   TABLAS
+   ============================================================ */
+.table-hover tbody tr:hover { background-color: #f8faff; }
+.table thead th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border-color);
+    background: #fafbfc;
+}
+
+/* FOTO DE EMPLEADO en tabla */
+.foto-empleado {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e9ecef;
+}
+.foto-placeholder {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-medio), var(--azul-claro));
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ============================================================
+   BOTONES
+   ============================================================ */
+.btn-primary {
+    background: linear-gradient(135deg, var(--azul-medio), var(--azul-oscuro));
+    border: none;
+}
+.btn-primary:hover { background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-medio)); }
+
+.btn-sm { font-size: 0.8rem; }
+
+/* ============================================================
+   FORMULARIOS
+   ============================================================ */
+.form-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--azul-claro);
+}
+.form-section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--azul-medio);
+    margin-bottom: 1rem;
+}
+.form-control:focus, .form-select:focus {
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 0.2rem rgba(74,122,189,0.2);
+}
+
+/* ============================================================
+   FOTO PERFIL — Vista expediente
+   ============================================================ */
+.foto-perfil-lg {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e9ecef;
+}
+.foto-placeholder-lg {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul-medio), var(--azul-claro));
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   TIMELINE (Historial laboral)
+   ============================================================ */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: var(--border-color); }
+.timeline-item { position: relative; margin-bottom: 1.5rem; }
+.timeline-dot {
+    position: absolute; left: -1.625rem; top: 0.25rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--azul-claro);
+    background: var(--azul-claro);
+}
+.timeline-dot.baja { background: #dc2626; box-shadow: 0 0 0 2px #dc2626; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); }
+    .topbar, .main-content { left: 0; margin-left: 0; }
+}
+
+/* ============================================================
+   MISCELÁNEOS
+   ============================================================ */
+.cursor-pointer { cursor: pointer; }
+.text-azul { color: var(--azul-medio); }
+.bg-azul { background-color: var(--azul-medio); }
+.border-azul { border-color: var(--azul-claro) !important; }
+
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+}
+.empty-state i { font-size: 3.5rem; display: block; margin-bottom: 1rem; opacity: 0.4; }
+
+.search-bar { max-width: 300px; }

@@ -1,0 +1,1 @@
+<?php $modo = 'baja'; require_once __DIR__ . '/../../includes/ver_persona.php'; ?>
